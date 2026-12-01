@@ -592,7 +592,7 @@ async function ri(e, t, n) {
 	return r(t, n);
 }
 ni("ray-tracer", async (e, t) => {
-	let { default: n } = await import("./raytracer-HTlzDwVA.mjs");
+	let { default: n } = await import("./raytracer-BggH_yLv.mjs");
 	return new n(t);
 }), ni("image-source", async (e, t) => {
 	let { ImageSourceSolver: n } = await import("./image-source-8WXJD5JQ.mjs");
@@ -631,7 +631,7 @@ ni("ray-tracer", async (e, t) => {
 	let { default: n } = await import("./2d-fdtd-mO3GKNR3.mjs");
 	return new n();
 }), ni("beam-trace", async (e, t) => {
-	let { BeamTraceSolver: n } = await import("./beam-trace-D_40fITR.mjs");
+	let { BeamTraceSolver: n } = await import("./beam-trace-CVdBKJgH.mjs");
 	return new n();
 }), ni("art", async (e, t) => {
 	let { ART: n } = await import("./art-Dal1aavR.mjs");
@@ -6708,7 +6708,7 @@ function ts() {
 async function ns(e, t) {
 	switch (e) {
 		case "ray-tracer": {
-			let { default: e } = await import("./raytracer-HTlzDwVA.mjs");
+			let { default: e } = await import("./raytracer-BggH_yLv.mjs");
 			return new e(t).restore(t);
 		}
 		case "rt60": {
@@ -6724,7 +6724,7 @@ async function ns(e, t) {
 			return new e(t).restore(t);
 		}
 		case "beam-trace": {
-			let { BeamTraceSolver: e } = await import("./beam-trace-D_40fITR.mjs");
+			let { BeamTraceSolver: e } = await import("./beam-trace-CVdBKJgH.mjs");
 			return new e().restore(t);
 		}
 		case "ard": {
