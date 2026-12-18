@@ -16272,36 +16272,36 @@ function reflectDirection(e, t, n) {
 }
 // src/compute/shared/quick-estimate.ts
 function quickEstimateStep(e, t, n, r, i, a, o = QUICK_ESTIMATE_MAX_ORDER) {
-	let s = soundSpeed(a), c = Array(i.length).fill(0), l = n.clone(), u, d, f, p;
+	let s = soundSpeed(a), c = airAttenuation(i, a), l = Array(i.length).fill(0), u = n.clone(), d, f, p, m;
 	do
-		u = Math.random() * 2 - 1, d = Math.random() * 2 - 1, f = Math.random() * 2 - 1, p = u * u + d * d + f * f;
-	while (p > 1 || p < 1e-6);
-	let m = new THREE.Vector3(u, d, f).normalize(), h = 0, g = new THREE.Vector3(), _ = Array(i.length).fill(r), v = 0, y = !1, b = 0, x = {};
-	for (; !y && v < o;) {
-		e.ray.set(l, m);
+		d = Math.random() * 2 - 1, f = Math.random() * 2 - 1, p = Math.random() * 2 - 1, m = d * d + f * f + p * p;
+	while (m > 1 || m < 1e-6);
+	let h = new THREE.Vector3(d, f, p).normalize(), g = 0, _ = new THREE.Vector3(), v = Array(i.length).fill(r), y = 0, b = !1, x = 0, S = {};
+	for (; !b && y < o;) {
+		e.ray.set(u, h);
 		let n = e.intersectObjects(t, !0);
 		if (n.length > 0) {
-			let e = worldHitNormal(n[0], g, m);
-			h = e ? m.clone().multiplyScalar(-1).angleTo(e) : 0;
+			let e = worldHitNormal(n[0], _, h);
+			g = e ? h.clone().multiplyScalar(-1).angleTo(e) : 0;
 			let t = n[0].distance;
-			b += t;
+			x += t;
 			let a = n[0].object.parent;
-			y = !0;
+			b = !0;
 			for (let e = 0; e < i.length; e++) {
 				let n = i[e], o = 1;
-				a.kind === "surface" && (o = a.reflectionFunction(n, h)), _[e] *= o * airAttenuationEnergy(airAttenuationdB[e], t), c[e] === 0 && r / _[e] > 1e6 && (c[e] = b / s), y &&= c[e] > 0;
+				a.kind === "surface" && (o = a.reflectionFunction(n, g)), v[e] *= o * airAttenuationEnergy(c[e], t), l[e] === 0 && r / v[e] > 1e6 && (l[e] = x / s), b &&= l[e] > 0;
 			}
 			let o = n[0].object.parent;
-			o && typeof o.numHits == "number" && (o.numHits += 1), e && m.addScaledVector(e, -2 * m.dot(e)).normalize(), l.copy(n[0].point), e && l.addScaledVector(e, SELF_INTERSECTION_OFFSET), x = n[0];
+			o && typeof o.numHits == "number" && (o.numHits += 1), e && h.addScaledVector(e, -2 * h.dot(e)).normalize(), u.copy(n[0].point), e && u.addScaledVector(e, SELF_INTERSECTION_OFFSET), S = n[0];
 		}
-		v += 1;
+		y += 1;
 	}
 	return {
-		distance: b,
-		rt60s: c,
-		angle: h,
-		direction: m,
-		lastIntersection: x
+		distance: x,
+		rt60s: l,
+		angle: g,
+		direction: h,
+		lastIntersection: S
 	};
 }
 // src/common/arrival-direction.ts
@@ -16528,4 +16528,4 @@ function findDiffractionPaths(e, t, n, r, i, a, o, s) {
 }
 export { calculateT30 as C, HISTOGRAM_BIN_WIDTH as D, linearRegression as E, HISTOGRAM_NUM_BINS as O, calculateT20 as S, resampleResponseByIntensity as T, assembleFinalIR as _, reflectDirection as a, encodeBufferFromDirection as b, MAX_DISPLAY_POINTS as c, defaults as d, normalize as f, applyAmbisonicTail as g, calculateBinauralFromAmbisonic as h, quickEstimateStep as i, RESPONSE_TIME_PADDING as l, RT60_DECAY_RATIO as m, buildEdgeGraph as n, worldHitNormal as o, QUICK_ESTIMATE_MAX_ORDER as p, lookingBackArrivalDirection as r, DRAWSTYLE as s, findDiffractionPaths as t, SELF_INTERSECTION_OFFSET as u, extractDecayParameters as v, calculateT60 as w, getAmbisonicChannelCount as x, synthesizeTail as y };
 
-//# sourceMappingURL=diffraction-DWzFxvxY.mjs.map
+//# sourceMappingURL=diffraction-C44f9pLE.mjs.map
